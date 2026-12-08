@@ -18,6 +18,9 @@ function filterCategory(category, btn) {
     }
   });
 }
+function addToCartFromBtn(btn) {
+  addToCart(Number(btn.dataset.id), btn.dataset.name, Number(btn.dataset.price));
+}
 
 function addToCart(id, name, price) {
   if (!cart[id]) {
