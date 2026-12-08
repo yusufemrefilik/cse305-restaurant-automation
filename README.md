@@ -1,4 +1,4 @@
-@"
+
 <!--
 Name(s) Surname(s) : Yusuf Emre Filik, Halil Yenisu, Halil Emre Karabıdak
 Student No(s)#: 231805069, 231805058, 231805077
@@ -45,4 +45,18 @@ General Comments: CSE305 Software Engineering - Assignment #3 (Sprint 1 Working 
 4. **Run Automated Unit & Integration Tests:**
 
        python -m pytest -v
-"@ | Out-File -Encoding utf8 README.md
+
+
+## Troubleshooting
+
+### PowerShell Execution Policy Error (Windows)
+
+If activating the virtual environment fails because script execution is disabled, run:
+
+    Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+
+Then activate the virtual environment again:
+
+    .\venv\Scripts\Activate.ps1
+
+This change only applies to the current PowerShell session.
