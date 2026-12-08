@@ -1,0 +1,255 @@
+/*
+Name(s) Surname(s) : Yusuf Emre Filik, Halil Yenisu, Halil Emre Karabıdak
+Student No(s)#: 231805069, 231805058, 231805077
+General Comments: CSE305 Software Engineering - Sprint 1 Stylesheet
+*/
+
+:root {
+  --navy: #1b365d;
+  --slate: #2b547e;
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --border: #dce2ec;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --green: #16a34a;
+  --amber: #d97706;
+  --red: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.topbar {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.topbar h1 {
+  font-size: 1.15rem;
+}
+
+.topbar a {
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-success { background: var(--green); color: #fff; }
+.btn-warning { background: var(--amber); color: #fff; }
+.btn-danger  { background: var(--red); color: #fff; }
+.btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Table Grid on Home Page */
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Customer Menu Layout */
+.menu-layout {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .menu-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.category-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.tab-btn {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.menu-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+}
+
+.menu-item-row:last-child {
+  border-bottom: none;
+}
+
+.price-tag {
+  font-weight: 700;
+  color: var(--slate);
+}
+
+.cart-item {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.cart-controls input[type="text"] {
+  flex: 1;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 0.85rem;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  background: #f9fafb;
+  border-radius: 5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* KDS Grid */
+.kds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.kds-card {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--amber);
+  padding: 16px;
+}
+
+.kds-card.preparing {
+  border-top-color: #2563eb;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.badge-confirmed { background: #fef3c7; color: #92400e; }
+.badge-preparing { background: #dbeafe; color: #1e40af; }
+
+.note-box {
+  background: #fffbeb;
+  border-left: 3px solid var(--amber);
+  padding: 3px 8px;
+  margin-top: 3px;
+  font-size: 0.85rem;
+  color: #78350f;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.alert-error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.alert-success {
+  background: #dcfce7;
+  color: #166534;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 12px;
+}

@@ -1,0 +1,43 @@
+<!--
+Name(s) Surname(s) : Yusuf Emre Filik, Halil Yenisu, Halil Emre Karabıdak
+Student No(s)#: 231805069, 231805058, 231805077
+General Comments: CSE305 Software Engineering - Role-Based Staff Login (T4.1)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Login - Restaurant Automation System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <h1>Staff Login</h1>
+    <a href="{{ url_for('index') }}">Back to Home</a>
+  </div>
+
+  <div class="container" style="max-width:440px;">
+    <div class="card">
+      <h2 style="margin-bottom:12px;">Sign In</h2>
+      {% if error %}
+        <div class="alert-error">{{ error }}</div>
+      {% endif %}
+      <form method="POST">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" required placeholder="e.g. chef">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required placeholder="e.g. 123">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+      </form>
+      <p style="font-size:0.85rem; color:#6b7280; margin-top:12px;">
+        Seeded Demo Accounts: <code>chef / 123</code> (KDS), <code>cashier / 123</code>, <code>admin / 123</code>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

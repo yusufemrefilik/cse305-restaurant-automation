@@ -1,0 +1,75 @@
+<!--
+Name(s) Surname(s) : Yusuf Emre Filik, Halil Yenisu, Halil Emre Karabıdak
+Student No(s)#: 231805069, 231805058, 231805077
+General Comments: CSE305 Software Engineering - Customer Categorized Digital Menu (US-01 & US-02)
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table #{{ table.table_number }} - Digital Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="topbar">
+        <h1>Digital Menu &bull; Table #{{ table.table_number }}</h1>
+        <a href="{{ url_for('index') }}">All Tables</a>
+    </div>
+
+    <div class="container">
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="filterCategory('ALL', this)">All Categories</button>
+            {% for category in categorized_menu.keys() %}
+            <button class="tab-btn" onclick="filterCategory('{{ category }}', this)">{{ category }}</button>
+            {% endfor %}
+        </div>
+
+        <div class="menu-layout">
+            <div>
+                {% for category, items in categorized_menu.items() %}
+                <div class="card category-section" data-category="{{ category }}">
+                    <h2 style="margin-bottom:8px; color:#1b365d;">{{ category }}</h2>
+                    {% for item in items %}
+                    <div class="menu-item-row">
+                        <div>
+                            <strong>{{ item.name }}</strong>
+                            <div class="price-tag">{{ "%.2f"|format(item.price) }} TL</div>
+                        </div>
+                        <button class="btn btn-primary" data-id="{{ item.id }}" data-name="{{ item.name }}"
+                            data-price="{{ item.price }}" onclick="addToCartFromBtn(this)">
+                            + Add
+                        </button>
+
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="card" style="position:sticky; top:16px;">
+                <h2 style="margin-bottom:10px; color:#1b365d;">Your Order (Table #{{ table.table_number }})</h2>
+                <div id="cart-items">
+                    <p style="color:#6b7280;">Your cart is empty.</p>
+                </div>
+                <div
+                    style="display:flex; justify-content:space-between; font-size:1.05rem; font-weight:700; margin:14px 0;">
+                    <span>Total:</span>
+                    <span id="cart-total">0.00 TL</span>
+                </div>
+                <button id="submit-order-btn" class="btn btn-success" style="width:100%;" disabled
+                    data-table="{{ table.table_number }}" onclick="submitOrderFromBtn(this)">
+                    Confirm Order
+                </button>
+
+                <div id="order-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='menu.js') }}"></script>
+</body>
+
+</html>

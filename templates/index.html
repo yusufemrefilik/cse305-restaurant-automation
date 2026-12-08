@@ -1,0 +1,49 @@
+<!--
+Name(s) Surname(s) : Yusuf Emre Filik, Halil Yenisu, Halil Emre Karabıdak
+Student No(s)#: 231805069, 231805058, 231805077
+General Comments: CSE305 Software Engineering - Sprint 1 Landing & Table QR Simulator
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Automation System - Sprint 1</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <h1>Restaurant Automation System (Sprint 1)</h1>
+    <div>
+      {% if session.get('role') == 'Chef' %}
+        <a href="{{ url_for('kds_dashboard') }}">Kitchen Display (KDS)</a>
+      {% endif %}
+      {% if session.get('staff_id') %}
+        <a href="{{ url_for('logout') }}">Logout ({{ session.get('staff_name') }})</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Staff Login</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>Customer QR Menu (Simulate Table QR Scan)</h2>
+      <p style="color:#6b7280; margin-top:4px;">Select a table below to open its digital menu URL (<code>/menu/&lt;table_number&gt;</code>):</p>
+      <div class="table-grid">
+        {% for t in tables %}
+          <a class="btn btn-outline" href="{{ url_for('customer_menu', table_number=t.table_number) }}">
+            Table #{{ t.table_number }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Kitchen Display System (Staff Access)</h2>
+      <p style="color:#6b7280; margin:4px 0 12px;">Log in with the Chef account (<code>chef</code> / <code>123</code>) to view incoming orders and update preparation statuses.</p>
+      <a class="btn btn-primary" href="{{ url_for('kds_dashboard') }}">Open KDS Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!--
+Name(s) Surname(s) : Yusuf Emre Filik, Halil Yenisu, Halil Emre Karabıdak
+Student No(s)#: 231805069, 231805058, 231805077
+General Comments: CSE305 Software Engineering - Kitchen Display System (KDS) Dashboard (US-04 & US-05)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchen Display System (KDS)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <h1>Kitchen Display System (KDS) &bull; Active Orders: <span id="active-count">0</span></h1>
+    <div>
+      <span style="margin-right:10px;">Chef: <strong>{{ staff_name }}</strong></span>
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <p style="color:#6b7280; margin-bottom:14px;">Incoming orders sorted chronologically (auto-refreshes every 4 seconds).</p>
+    <div id="kds-orders-grid" class="kds-grid">
+      <div class="card"><p>Loading active orders...</p></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='kds.js') }}"></script>
+</body>
+</html>

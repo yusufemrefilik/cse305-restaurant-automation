@@ -1,0 +1,27 @@
+<!--
+Name(s) Surname(s) : Yusuf Emre Filik, Halil Yenisu, Halil Emre Karabıdak
+Student No(s)#: 231805069, 231805058, 231805077
+General Comments: CSE305 Software Engineering - Error Page Template
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error {{ code }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <h1>Restaurant Automation System</h1>
+    <a href="{{ url_for('index') }}">Home</a>
+  </div>
+  <div class="container" style="max-width:520px;">
+    <div class="card">
+      <h2 style="color:#dc2626; margin-bottom:8px;">Error {{ code }}</h2>
+      <p style="margin-bottom:14px;">{{ message }}</p>
+      <a class="btn btn-primary" href="{{ url_for('index') }}">Return to Home</a>
+    </div>
+  </div>
+</body>
+</html>
