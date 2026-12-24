@@ -1,6 +1,6 @@
 # Name(s) Surname(s) : Yusuf Emre Filik, Halil Yenisu, Halil Emre Karabıdak
 # Student No(s)#: 231805069, 231805058, 231805077
-# General Comments: CSE305 Software Engineering - Initial Seed Data for Tables, Menu, and Staff
+# General Comments: CSE305 Software Engineering - Sprint 2 Seed Data (52 items & hashed passwords)
 
 from models import db, Table, MenuItem, Staff
 
@@ -79,11 +79,12 @@ def seed_initial_data():
         db.session.add_all(menu_items)
 
     if Staff.query.first() is None:
-        staff_members = [
-            Staff(name="Ahmet Usta", username="chef", password="123", role="Chef"),
-            Staff(name="Ayşe Kaya", username="cashier", password="123", role="Cashier"),
-            Staff(name="Yusuf Emre", username="admin", password="123", role="Admin"),
-        ]
-        db.session.add_all(staff_members)
+        chef = Staff(name="Osman Usta", username="chef", role="Chef")
+        chef.set_password("123")
+        cashier = Staff(name="Berra Hanım", username="cashier", role="Cashier")
+        cashier.set_password("123")
+        admin = Staff(name="Mustafa Bey", username="admin", role="Admin")
+        admin.set_password("123")
+        db.session.add_all([chef, cashier, admin])
 
     db.session.commit()
