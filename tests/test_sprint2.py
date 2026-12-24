@@ -195,3 +195,34 @@ def test_admin_table_management_and_duplicate_check(client):
 
     # Delete Table 3
     assert client.delete(f"/api/admin/tables/{table_id}").status_code == 200
+
+
+# --- Delete guards: records with history must be kept ---
+
+def _order_table_1(client):
+    res = client.post(
+        "/api/orders",
+        json={"table_number": 1, "items": [{"menu_item_id": 1, "quantity": 1}]},
+    )
+    assert res.status_code == 201
+    return res.get_json()["bill_id"]
+
+
+def test_ordered_menu_item_cannot_be_deleted(client):
+    _order_table_1(client)
+
+    client.post("/login", data={"username": "admin", "password": "123"})
+    assert client.delete("/api/admin/menu/1").status_code == 400
+
+    client.post("/login", data={"username": "cashier", "password": "123"})
+    assert client.get("/api/pos/bills").status_code == 200
+
+
+def test_table_with_closed_bill_cannot_be_deleted(client):
+    bill_id = _order_table_1(client)
+
+    client.post("/login", data={"username": "cashier", "password": "123"})
+    assert client.post(f"/api/bills/{bill_id}/close").status_code == 200
+
+    client.post("/login", data={"username": "admin", "password": "123"})
+    assert client.delete("/api/admin/tables/1").status_code == 400

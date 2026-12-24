@@ -467,6 +467,9 @@ def create_app(test_config=None):
         if not item:
             return jsonify({"error": "Menu item not found."}), 404
 
+        if OrderItem.query.filter_by(menu_item_id=item.id).first():
+            return jsonify({"error": "This item has orders and cannot be deleted."}), 400
+
         db.session.delete(item)
         db.session.commit()
         return jsonify({"message": "Menu item deleted."}), 200
@@ -532,6 +535,13 @@ def create_app(test_config=None):
         open_bill = Bill.query.filter_by(table_id=table.id, status="Open").first()
         if open_bill:
             return jsonify({"error": "Cannot delete a table with an open bill."}), 400
+
+        has_history = (
+            Bill.query.filter_by(table_id=table.id).first()
+            or Order.query.filter_by(table_id=table.id).first()
+        )
+        if has_history:
+            return jsonify({"error": "This table has billing history and cannot be deleted."}), 400
 
         db.session.delete(table)
         db.session.commit()
