@@ -137,6 +137,8 @@ def create_app(test_config=None):
             table=table,
             categorized_menu=categorized_menu,
         )
+       # --- US-02 & US-06 (T6.1): Submit Customer Order (Auto-linked to Open Bill) ---
+    @app.route("/api/orders", methods=["POST"])
     def create_order():
         data = request.get_json(silent=True) or {}
         table_number = data.get("table_number")

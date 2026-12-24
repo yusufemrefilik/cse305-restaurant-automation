@@ -21,10 +21,11 @@ def client():
         t2 = Table(table_number=2)
         m1 = MenuItem(name="Izgara Köfte", price=310.0, category="Main Courses")
         m2 = MenuItem(name="Ayran", price=45.0, category="Drinks")
-        chef = Staff(name="Ahmet Usta", username="chef", password="123", role="Chef")
-        cashier = Staff(
-            name="Ayşe Kaya", username="cashier", password="123", role="Cashier"
-        )
+        chef = Staff(name="Ahmet Usta", username="chef", role="Chef")
+        chef.set_password("123")
+        cashier = Staff(name="Ayşe Kaya", username="cashier", role="Cashier")
+        cashier.set_password("123")
+
         db.session.add_all([t1, t2, m1, m2, chef, cashier])
         db.session.commit()
 
