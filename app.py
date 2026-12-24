@@ -100,6 +100,15 @@ def create_app(test_config=None):
         return redirect(url_for("login"))
 
     # --- US-01: Customer Categorized Digital Menu ---
+    CATEGORY_ORDER = [
+        "Starters & Soups",
+        "Salads & Mezes",
+        "Kebabs & Grills",            
+        "Main Courses & Oven",
+        "Desserts",
+        "Drinks",
+    ]
+    # --- US-01: Customer Categorized Digital Menu ---
     @app.route("/menu/<int:table_number>")
     def customer_menu(table_number):
         table = Table.query.filter_by(table_number=table_number).first()
@@ -113,19 +122,21 @@ def create_app(test_config=None):
                 404,
             )
 
-        items = MenuItem.query.order_by(MenuItem.category, MenuItem.id).all()
+        items = MenuItem.query.order_by(MenuItem.id).all()
         categorized_menu = {}
+        for cat in CATEGORY_ORDER:
+            categorized_menu[cat] = []
+
         for item in items:
             categorized_menu.setdefault(item.category, []).append(item)
+
+        categorized_menu = {k: v for k, v in categorized_menu.items() if v}
 
         return render_template(
             "menu.html",
             table=table,
             categorized_menu=categorized_menu,
         )
-
-    # --- US-02 & US-06 (T6.1): Submit Customer Order (Auto-linked to Open Bill) ---
-    @app.route("/api/orders", methods=["POST"])
     def create_order():
         data = request.get_json(silent=True) or {}
         table_number = data.get("table_number")
