@@ -1,10 +1,11 @@
 /*
 Name(s) Surname(s) : Yusuf Emre Filik, Halil Yenisu, Halil Emre Karabıdak
 Student No(s)#: 231805069, 231805058, 231805077
-General Comments: CSE305 Software Engineering - Customer QR Menu Cart, Note Hints & Live Status Polling JS
+General Comments: CSE305 Software Engineering - Customer QR Menu Cart, Split Lines & Live Status Polling JS
 */
 
-const cart = {};
+let cart = [];
+let nextLineId = 1;
 
 const CATEGORY_NOTE_HINTS = {
   "Starters & Soups": "Optional note (e.g. extra lemon, no croutons)",
@@ -48,25 +49,57 @@ function addToCartFromBtn(btn) {
 }
 
 function addToCart(id, name, price, category = "") {
-  if (!cart[id]) {
-    cart[id] = { menu_item_id: id, name, price, category, quantity: 0, note: "" };
+  // Only merge into an existing row if it has the same item AND an empty note
+  const existing = cart.find(
+    (item) => item.menu_item_id === id && item.note.trim() === ""
+  );
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      lineId: nextLineId++,
+      menu_item_id: id,
+      name,
+      price,
+      category,
+      quantity: 1,
+      note: "",
+    });
   }
-  cart[id].quantity += 1;
   renderCart();
 }
 
-function changeQty(id, delta) {
-  if (!cart[id]) return;
-  cart[id].quantity += delta;
-  if (cart[id].quantity <= 0) {
-    delete cart[id];
+function changeQty(lineId, delta) {
+  const idx = cart.findIndex((item) => item.lineId === lineId);
+  if (idx === -1) return;
+  cart[idx].quantity += delta;
+  if (cart[idx].quantity <= 0) {
+    cart.splice(idx, 1);
   }
   renderCart();
 }
 
-function updateNote(id, value) {
-  if (cart[id]) {
-    cart[id].note = value;
+function splitLine(lineId) {
+  const idx = cart.findIndex((item) => item.lineId === lineId);
+  if (idx === -1 || cart[idx].quantity <= 1) return;
+  const orig = cart[idx];
+  orig.quantity -= 1;
+  cart.splice(idx + 1, 0, {
+    lineId: nextLineId++,
+    menu_item_id: orig.menu_item_id,
+    name: orig.name,
+    price: orig.price,
+    category: orig.category,
+    quantity: 1,
+    note: "",
+  });
+  renderCart();
+}
+
+function updateNote(lineId, value) {
+  const item = cart.find((i) => i.lineId === lineId);
+  if (item) {
+    item.note = value;
   }
 }
 
@@ -74,9 +107,8 @@ function renderCart() {
   const container = document.getElementById("cart-items");
   const totalEl = document.getElementById("cart-total");
   const submitBtn = document.getElementById("submit-order-btn");
-  const entries = Object.values(cart);
 
-  if (entries.length === 0) {
+  if (cart.length === 0) {
     container.innerHTML = '<p style="color:#6b7280;">Your cart is empty.</p>';
     totalEl.textContent = "0.00 TL";
     submitBtn.disabled = true;
@@ -84,24 +116,31 @@ function renderCart() {
   }
 
   let total = 0;
-  container.innerHTML = entries
+  container.innerHTML = cart
     .map((item) => {
       const sub = item.price * item.quantity;
       total += sub;
       const placeholder = CATEGORY_NOTE_HINTS[item.category] || "Optional note";
+      const splitBtn =
+        item.quantity > 1
+          ? `<button type="button" class="qty-btn" style="width:auto; padding:0 8px; font-size:0.75rem;"
+                     title="Split 1 item into a separate row for a different note"
+                     onclick="splitLine(${item.lineId})">Split</button>`
+          : "";
       return `
         <div class="cart-item">
-          <div style="display:flex; justify-content:space-between;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong>${escapeHtml(item.name)}</strong>
             <span>${sub.toFixed(2)} TL</span>
           </div>
           <div class="cart-controls">
-            <button class="qty-btn" onclick="changeQty(${item.menu_item_id}, -1)">-</button>
+            <button type="button" class="qty-btn" onclick="changeQty(${item.lineId}, -1)">-</button>
             <span>${item.quantity}</span>
-            <button class="qty-btn" onclick="changeQty(${item.menu_item_id}, 1)">+</button>
+            <button type="button" class="qty-btn" onclick="changeQty(${item.lineId}, 1)">+</button>
+            ${splitBtn}
             <input type="text" placeholder="${escapeHtml(placeholder)}"
                    value="${escapeHtml(item.note)}"
-                   oninput="updateNote(${item.menu_item_id}, this.value)">
+                   oninput="updateNote(${item.lineId}, this.value)">
           </div>
         </div>
       `;
@@ -117,10 +156,10 @@ function submitOrderFromBtn(btn) {
 }
 
 async function submitOrder(tableNumber) {
-  const items = Object.values(cart).map((i) => ({
+  const items = cart.map((i) => ({
     menu_item_id: i.menu_item_id,
     quantity: i.quantity,
-    note: i.note,
+    note: i.note.trim(),
   }));
 
   if (items.length === 0) return;
@@ -143,7 +182,7 @@ async function submitOrder(tableNumber) {
       return;
     }
 
-    Object.keys(cart).forEach((k) => delete cart[k]);
+    cart = [];
     renderCart();
     feedback.innerHTML = `
       <div class="alert-success">
@@ -183,7 +222,10 @@ async function fetchLiveTableOrders(tableNumber) {
             ? "background:#dbeafe; color:#1e40af;"
             : "background:#fef3c7; color:#92400e;";
         const itemsText = o.items
-          .map((it) => `${it.quantity}x ${escapeHtml(it.name)}`)
+          .map(
+            (it) =>
+              `${it.quantity}x ${escapeHtml(it.name)}${it.note ? ` <em>(${escapeHtml(it.note)})</em>` : ""}`
+          )
           .join(", ");
         return `
           <div style="border-bottom:1px solid #e5e7eb; padding:8px 0;">

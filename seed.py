@@ -7,7 +7,7 @@ from models import db, Table, MenuItem, Staff
 
 def seed_initial_data():
     if Table.query.first() is None:
-        tables = [Table(table_number=i) for i in range(1, 11)]
+        tables = [Table(table_number=i) for i in range(1, 13)]
         db.session.add_all(tables)
 
     if MenuItem.query.first() is None:
