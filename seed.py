@@ -54,6 +54,7 @@ def seed_initial_data():
             MenuItem(name="Kaşarlı Pide", price=380.0, category="Main Courses & Oven"),
             MenuItem(name="Kuşbaşılı Kaşarlı Pide", price=470.0, category="Main Courses & Oven"),
             MenuItem(name="Karışık Pide", price=440.0, category="Main Courses & Oven"),
+            MenuItem(name="Kopernik Pizza", price=420.0, category="Main Courses & Oven"),
 
             # --- Desserts ---
             MenuItem(name="Antep Fıstıklı Künefe", price=260.0, category="Desserts"),

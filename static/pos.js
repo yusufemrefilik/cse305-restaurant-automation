@@ -7,42 +7,46 @@ General Comments: CSE305 Software Engineering - Cashier POS JS (US-06 & US-07)
 let selectedBillId = null;
 
 function escapeHtml(text) {
-  const div = document.createElement("div");
-  div.textContent = text ?? "";
-  return div.innerHTML;
+    const div = document.createElement("div");
+    div.textContent = text ?? "";
+    return div.innerHTML;
 }
 
 async function fetchOpenBills() {
-  const grid = document.getElementById("pos-bills-grid");
-  const countEl = document.getElementById("open-bill-count");
+    const grid = document.getElementById("pos-bills-grid");
+    const countEl = document.getElementById("open-bill-count");
 
-  try {
-    const res = await fetch("/api/pos/bills");
-    if (!res.ok) return;
-    const data = await res.json();
-    const bills = data.bills || [];
-    countEl.textContent = bills.length;
+    try {
+        const res = await fetch("/api/pos/bills");
+        if (!res.ok) return;
+        const data = await res.json();
+        const bills = data.bills || [];
+        countEl.textContent = bills.length;
 
-    if (bills.length === 0) {
-      grid.innerHTML = '<div class="card"><p>No open table bills right now.</p></div>';
-      return;
-    }
+        if (bills.length === 0) {
+            grid.innerHTML = '<div class="card"><p>No open table bills right now.</p></div>';
+            return;
+        }
 
-    grid.innerHTML = bills
-      .map((bill) => {
-        const ordersHtml = bill.orders
-          .map((o) => {
-            const itemsHtml = o.items
-              .map(
-                (it) => `
-                <div style="display:flex; justify-content:space-between; font-size:0.9rem; padding:2px 0;">
-                  <span>${it.quantity}x ${escapeHtml(it.name)}</span>
-                  <span>${it.subtotal.toFixed(2)} TL</span>
+        grid.innerHTML = bills
+            .map((bill) => {
+                const ordersHtml = bill.orders
+                    .map((o) => {
+                        const itemsHtml = o.items
+                            .map(
+                                (it) => `
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; font-size:0.9rem; padding:3px 0;">
+                  <span>
+                    ${it.quantity}x ${escapeHtml(it.name)}
+                    ${it.note ? `<span style="color:#6b7280; font-style:italic; font-size:0.84rem;">(${escapeHtml(it.note)})</span>` : ""}
+                  </span>
+                  <span style="white-space:nowrap;">${it.subtotal.toFixed(2)} TL</span>
                 </div>
               `
-              )
-              .join("");
-            return `
+                            )
+                            .join("");
+
+                        return `
               <div style="margin-bottom:10px; padding-bottom:8px; border-bottom:1px dashed #e5e7eb;">
                 <div style="font-size:0.8rem; color:#6b7280; margin-bottom:4px;">
                   Order #${o.id} &bull; ${escapeHtml(o.order_time)} &bull; <strong>${escapeHtml(o.status)}</strong>
@@ -50,10 +54,10 @@ async function fetchOpenBills() {
                 ${itemsHtml}
               </div>
             `;
-          })
-          .join("");
+                    })
+                    .join("");
 
-        return `
+                return `
           <div class="card" style="margin-bottom:0;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
               <div>
@@ -75,52 +79,52 @@ async function fetchOpenBills() {
             </button>
           </div>
         `;
-      })
-      .join("");
-  } catch (err) {
-    console.error("Failed to fetch open bills:", err);
-  }
+            })
+            .join("");
+    } catch (err) {
+        console.error("Failed to fetch open bills:", err);
+    }
 }
 
 function openPaymentModal(billId, tableNumber, total) {
-  selectedBillId = billId;
-  document.getElementById("modal-bill-info").textContent =
-    `Close Bill #${billId} for Table #${tableNumber}? Total amount due: ${Number(total).toFixed(2)} TL. All linked orders will be locked.`;
-  document.getElementById("payment-modal").style.display = "flex";
+    selectedBillId = billId;
+    document.getElementById("modal-bill-info").textContent =
+        `Close Bill #${billId} for Table #${tableNumber}? Total amount due: ${Number(total).toFixed(2)} TL. All linked orders will be locked.`;
+    document.getElementById("payment-modal").style.display = "flex";
 }
 
 function closePaymentModal() {
-  selectedBillId = null;
-  document.getElementById("payment-modal").style.display = "none";
+    selectedBillId = null;
+    document.getElementById("payment-modal").style.display = "none";
 }
 
 async function confirmCloseBill() {
-  if (!selectedBillId) return;
-  const feedback = document.getElementById("pos-feedback");
-  const btn = document.getElementById("confirm-close-btn");
-  btn.disabled = true;
+    if (!selectedBillId) return;
+    const feedback = document.getElementById("pos-feedback");
+    const btn = document.getElementById("confirm-close-btn");
+    btn.disabled = true;
 
-  try {
-    const res = await fetch(`/api/bills/${selectedBillId}/close`, {
-      method: "POST",
-    });
-    const data = await res.json();
-    closePaymentModal();
+    try {
+        const res = await fetch(`/api/bills/${selectedBillId}/close`, {
+            method: "POST",
+        });
+        const data = await res.json();
+        closePaymentModal();
 
-    if (res.ok) {
-      feedback.innerHTML = `<div class="alert-success"><strong>Bill #${data.bill_id} Closed!</strong> Table #${data.table_number} &bull; Total Paid: ${Number(data.total).toFixed(2)} TL. Orders locked.</div>`;
-      fetchOpenBills();
-    } else {
-      feedback.innerHTML = `<div class="alert-error">${escapeHtml(data.error || "Could not close bill.")}</div>`;
+        if (res.ok) {
+            feedback.innerHTML = `<div class="alert-success"><strong>Bill #${data.bill_id} Closed!</strong> Table #${data.table_number} &bull; Total Paid: ${Number(data.total).toFixed(2)} TL. Orders locked.</div>`;
+            fetchOpenBills();
+        } else {
+            feedback.innerHTML = `<div class="alert-error">${escapeHtml(data.error || "Could not close bill.")}</div>`;
+        }
+    } catch (err) {
+        feedback.innerHTML = `<div class="alert-error">Network error while closing bill.</div>`;
+    } finally {
+        btn.disabled = false;
     }
-  } catch (err) {
-    feedback.innerHTML = `<div class="alert-error">Network error while closing bill.</div>`;
-  } finally {
-    btn.disabled = false;
-  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  fetchOpenBills();
-  setInterval(fetchOpenBills, 5000);
+    fetchOpenBills();
+    setInterval(fetchOpenBills, 5000);
 });

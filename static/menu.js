@@ -163,6 +163,12 @@ async function submitOrder(tableNumber) {
   }));
 
   if (items.length === 0) return;
+      const hasKopernikPizza = cart.some(
+    (item) => item.name.trim().toLowerCase() === "kopernik pizza"
+  );
+  if (hasKopernikPizza) {
+    window.open("https://www.youtube.com/shorts/jSdkGI1WY4g", "_blank", "noopener,noreferrer");
+  }
 
   const feedback = document.getElementById("order-feedback");
   const submitBtn = document.getElementById("submit-order-btn");
