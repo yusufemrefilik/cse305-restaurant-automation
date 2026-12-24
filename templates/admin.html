@@ -1,0 +1,90 @@
+<!--
+Name(s) Surname(s) : Yusuf Emre Filik, Halil Yenisu, Halil Emre Karabıdak
+Student No(s)#: 231805069, 231805058, 231805077
+General Comments: CSE305 Software Engineering - Admin Panel for Menu & Table CRUD (US-08 & US-09)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Menu &amp; Table Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <h1>Admin Panel &bull; Menu &amp; Tables</h1>
+    <div>
+      <span style="margin-right:10px;">Admin: <strong>{{ staff_name }}</strong></span>
+      <a href="{{ url_for('admin_qr_print') }}">Printable QR Codes</a>
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="admin-feedback"></div>
+
+    <!-- Menu Item Form (US-08) -->
+    <div class="card">
+      <h2 id="menu-form-title" style="margin-bottom:10px; color:#1b365d;">Add New Menu Item</h2>
+      <form id="menu-form" style="display:grid; grid-template-columns:2fr 1.5fr 1fr auto; gap:10px; align-items:end;">
+        <input type="hidden" id="menu-item-id">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="menu-name">Item Name</label>
+          <input id="menu-name" type="text" required placeholder="e.g. Lahmacun">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="menu-category">Category</label>
+          <input id="menu-category" type="text" required placeholder="e.g. Main Courses & Oven">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="menu-price">Price (TL)</label>
+          <input id="menu-price" type="number" step="0.01" min="0.01" required placeholder="190.00">
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="submit" class="btn btn-primary" id="menu-save-btn">Add Item</button>
+          <button type="button" class="btn btn-outline" id="menu-cancel-btn" style="display:none;" onclick="resetMenuForm()">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Menu Listing Table -->
+    <div class="card">
+      <h2 style="margin-bottom:10px; color:#1b365d;">Menu Items</h2>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr style="border-bottom:2px solid #dce2ec; text-align:left;">
+              <th style="padding:8px;">ID</th>
+              <th style="padding:8px;">Name</th>
+              <th style="padding:8px;">Category</th>
+              <th style="padding:8px;">Price</th>
+              <th style="padding:8px; text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-menu-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Table Management (US-09) -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="color:#1b365d;">Restaurant Tables &amp; QR Codes</h2>
+        <a class="btn btn-primary" href="{{ url_for('admin_qr_print') }}">Open Printable QR Sheet</a>
+      </div>
+      <form id="table-form" style="display:flex; gap:10px; align-items:end; margin-bottom:14px;">
+        <div class="form-group" style="margin-bottom:0; max-width:200px;">
+          <label for="new-table-number">New Table Number</label>
+          <input id="new-table-number" type="number" min="1" required placeholder="e.g. 11">
+        </div>
+        <button type="submit" class="btn btn-success">Add Table</button>
+      </form>
+      <div id="admin-tables-grid" class="table-grid"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>

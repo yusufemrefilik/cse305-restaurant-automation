@@ -1,8 +1,14 @@
 /*
 Name(s) Surname(s) : Yusuf Emre Filik, Halil Yenisu, Halil Emre Karabıdak
 Student No(s)#: 231805069, 231805058, 231805077
-General Comments: CSE305 Software Engineering - Kitchen Display System (KDS) JS
+General Comments: CSE305 Software Engineering - KDS JS (Sprint 2: XSS-safe HTML escaping)
 */
+
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text ?? "";
+  return div.innerHTML;
+}
 
 async function fetchKdsOrders() {
   const grid = document.getElementById("kds-orders-grid");
@@ -33,8 +39,8 @@ async function fetchKdsOrders() {
           .map(
             (it) => `
             <li style="margin-bottom:8px; list-style:none;">
-              <strong>${it.quantity}x</strong> ${it.name}
-              ${it.note ? `<div class="note-box">Note: ${it.note}</div>` : ""}
+              <strong>${it.quantity}x</strong> ${escapeHtml(it.name)}
+              ${it.note ? `<div class="note-box">Note: ${escapeHtml(it.note)}</div>` : ""}
             </li>
           `
           )
@@ -45,9 +51,9 @@ async function fetchKdsOrders() {
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
               <div>
                 <strong style="font-size:1.1rem;">Table #${order.table_number}</strong>
-                <div style="font-size:0.82rem; color:#6b7280;">Order #${order.id} &bull; ${order.order_time}</div>
+                <div style="font-size:0.82rem; color:#6b7280;">Order #${order.id} &bull; ${escapeHtml(order.order_time)}</div>
               </div>
-              <span class="badge ${badgeClass}">${order.status}</span>
+              <span class="badge ${badgeClass}">${escapeHtml(order.status)}</span>
             </div>
             <ul style="border-top:1px solid #e5e7eb; border-bottom:1px solid #e5e7eb; padding:10px 0; margin-bottom:12px;">
               ${itemsHtml}

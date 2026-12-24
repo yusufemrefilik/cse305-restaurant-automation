@@ -1,22 +1,26 @@
 <!--
 Name(s) Surname(s) : Yusuf Emre Filik, Halil Yenisu, Halil Emre Karabıdak
 Student No(s)#: 231805069, 231805058, 231805077
-General Comments: CSE305 Software Engineering - Sprint 1 Landing & Table QR Simulator
+General Comments: CSE305 Software Engineering - Sprint 2 Landing Page & Role Navigation
 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Restaurant Automation System - Sprint 1</title>
+  <title>Restaurant Automation System - Sprint 2</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <div class="topbar">
-    <h1>Restaurant Automation System (Sprint 1)</h1>
+    <h1>Restaurant Automation System (Sprint 2)</h1>
     <div>
       {% if session.get('role') == 'Chef' %}
-        <a href="{{ url_for('kds_dashboard') }}">Kitchen Display (KDS)</a>
+        <a href="{{ url_for('kds_dashboard') }}">KDS</a>
+      {% elif session.get('role') == 'Cashier' %}
+        <a href="{{ url_for('pos_dashboard') }}">POS</a>
+      {% elif session.get('role') == 'Admin' %}
+        <a href="{{ url_for('admin_dashboard') }}">Admin</a>
       {% endif %}
       {% if session.get('staff_id') %}
         <a href="{{ url_for('logout') }}">Logout ({{ session.get('staff_name') }})</a>
@@ -39,10 +43,24 @@ General Comments: CSE305 Software Engineering - Sprint 1 Landing & Table QR Simu
       </div>
     </div>
 
-    <div class="card">
-      <h2>Kitchen Display System (Staff Access)</h2>
-      <p style="color:#6b7280; margin:4px 0 12px;">Log in with the Chef account (<code>chef</code> / <code>123</code>) to view incoming orders and update preparation statuses.</p>
-      <a class="btn btn-primary" href="{{ url_for('kds_dashboard') }}">Open KDS Dashboard</a>
+    <div class="kds-grid">
+      <div class="card">
+        <h2>Kitchen Display (KDS)</h2>
+        <p style="color:#6b7280; margin:4px 0 12px;">Chef account: <code>chef / 123</code></p>
+        <a class="btn btn-primary" href="{{ url_for('kds_dashboard') }}">Open KDS</a>
+      </div>
+
+      <div class="card">
+        <h2>Cashier POS</h2>
+        <p style="color:#6b7280; margin:4px 0 12px;">Cashier account: <code>cashier / 123</code></p>
+        <a class="btn btn-success" href="{{ url_for('pos_dashboard') }}">Open POS</a>
+      </div>
+
+      <div class="card">
+        <h2>Admin Panel &amp; QR</h2>
+        <p style="color:#6b7280; margin:4px 0 12px;">Admin account: <code>admin / 123</code></p>
+        <a class="btn btn-warning" href="{{ url_for('admin_dashboard') }}">Open Admin</a>
+      </div>
     </div>
   </div>
 </body>

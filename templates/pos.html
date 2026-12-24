@@ -1,0 +1,46 @@
+<!--
+Name(s) Surname(s) : Yusuf Emre Filik, Halil Yenisu, Halil Emre Karabıdak
+Student No(s)#: 231805069, 231805058, 231805077
+General Comments: CSE305 Software Engineering - Cashier POS Dashboard (US-06 & US-07)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cashier POS - Open Bills</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <h1>Cashier POS &bull; Open Tables: <span id="open-bill-count">0</span></h1>
+    <div>
+      <span style="margin-right:10px;">Cashier: <strong>{{ staff_name }}</strong></span>
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <p style="color:#6b7280; margin-bottom:14px;">Open table bills with auto-calculated totals (refreshes every 5 seconds).</p>
+    <div id="pos-feedback"></div>
+    <div id="pos-bills-grid" class="kds-grid">
+      <div class="card"><p>Loading open bills...</p></div>
+    </div>
+  </div>
+
+  <!-- Payment Confirmation Modal (US-07) -->
+  <div id="payment-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); align-items:center; justify-content:center; z-index:100;">
+    <div class="card" style="max-width:400px; width:90%; margin:0;">
+      <h2 style="margin-bottom:8px; color:#1b365d;">Confirm Payment &amp; Close Bill</h2>
+      <p id="modal-bill-info" style="margin-bottom:16px; color:#374151;"></p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="closePaymentModal()">Cancel</button>
+        <button id="confirm-close-btn" class="btn btn-success" onclick="confirmCloseBill()">Payment Received &amp; Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='pos.js') }}"></script>
+</body>
+</html>
